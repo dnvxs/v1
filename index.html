@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="An interactive, presentation-first exploration of unemployment in the Philippines.">
+  <title>Unemployment — Interactive Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#" id="brandHome" aria-label="Return to title">UNEMPLOYMENT<span> / 2026</span></a>
+    <div class="top-meta"><span class="status-dot"></span> THE PHILIPPINES <i></i> INTERACTIVE PRESENTATION</div>
+    <div class="top-actions">
+      <button class="utility-button" id="indexButton" type="button">SLIDE INDEX <span>↗</span></button>
+      <button class="utility-button" id="fullscreenButton" type="button">FULLSCREEN <span>⛶</span></button>
+    </div>
+  </header>
+
+  <main class="presentation-app" id="presentationApp">
+    <section class="deck-frame" aria-label="Interactive slide presentation">
+      <div class="slide-stage" id="slideStage" aria-live="polite"></div>
+      <footer class="deck-controls">
+        <div class="control-left"><span class="deck-label">UNEMPLOYMENT / THE PHILIPPINES</span><span class="keyboard-hint">← → NAVIGATE&nbsp;&nbsp; · &nbsp;&nbsp;ESC CLOSE INDEX</span></div>
+        <div class="control-center"><span class="counter" id="slideCounter">00 / 16</span><span class="progress-track"><i id="progressFill"></i></span></div>
+        <div class="control-right">
+          <button class="nav-arrow" id="previousButton" type="button" aria-label="Previous slide">←</button>
+          <button class="nav-arrow nav-next" id="nextButton" type="button" aria-label="Next slide">→</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <section class="index-overlay" id="indexOverlay" aria-hidden="true">
+    <div class="index-panel" role="dialog" aria-modal="true" aria-labelledby="indexTitle">
+      <div class="index-header"><div><p class="micro-label">PRESENTATION / NAVIGATION</p><h2 id="indexTitle">All slides<span>.</span></h2></div><button class="index-close" id="closeIndex" type="button" aria-label="Close slide index">×</button></div>
+      <div class="index-grid" id="indexGrid"></div>
+      <p class="index-foot">SELECT A SLIDE TO JUMP DIRECTLY TO IT</p>
+    </div>
+  </section>
+  <noscript><p class="noscript">Enable JavaScript to view this interactive presentation.</p></noscript>
+</body>
+</html>
